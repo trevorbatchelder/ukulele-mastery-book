@@ -1,0 +1,46 @@
+{
+ "name": "Koa",
+ "short_name": "Koa",
+ "id": ".",
+ "start_url": ".",
+ "lang": "en",
+ "description": "Koa — a ukulele reference: every chord in every key with shapes up the neck, scales and modes across the neck, strum patterns, and a Create page that records ideas and names their key and chords.",
+ "display": "standalone",
+ "orientation": "any",
+ "categories": [
+  "education",
+  "music"
+ ],
+ "background_color": "#14302e",
+ "theme_color": "#14302e",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Chords",
+   "url": "./#chords"
+  },
+  {
+   "name": "Scales",
+   "url": "./#scales"
+  },
+  {
+   "name": "Rhythm",
+   "url": "./#rhythm"
+  },
+  {
+   "name": "Create",
+   "url": "./#create"
+  }
+ ]
+}
