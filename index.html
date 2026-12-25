@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Koa</title>
-<meta name="claude:search" content="Koa is an offline iPad ukulele reference for chords, scales and rhythm. Every chord in every key with several playable shapes up the neck, a chord sheet, scales and modes across fifteen frets with note, interval or degree labels, looping strum patterns, and a Create page that records ideas and names their key and chords. Koa-wood panels over a sunset-lagoon sky with coral and teal accents.">
+<meta name="claude:search" content="Koa is an offline iPad ukulele reference for chords, scales and rhythm. Every chord in every key with several playable shapes up the neck, scales and modes across fifteen frets with note, interval or degree labels, looping strum patterns, and a Create page that records ideas and names their key and chords. Koa-wood panels over a sunset-lagoon sky with coral and teal accents.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -59,7 +59,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.01
   display: grid; place-items: center; flex: none; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
 /* ---------------------------------------------------------------- page: edge to edge on an 11" iPad */
-.main { padding: 4px max(20px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); max-width: 1500px; margin: 0 auto; }
+.main { padding: 4px max(20px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); max-width: 1500px; margin: 0 auto; }
 .view { animation: rise .4s var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .view { animation: none !important; } }
@@ -91,46 +91,57 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.01
 .seg button.on { background: var(--lagoon); color: #06302b; font-weight: 800; }
 .koa .seg { background: rgba(40, 14, 2, .25); }
 
-/* ---------------------------------------------------------------- chords: picker column + stage */
-.cgrid { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
-@media (min-width: 980px) { .cgrid { grid-template-columns: 360px minmax(0, 1fr); align-items: start; } .picker { position: sticky; top: 76px; } }
-.picker { display: grid; gap: 16px; }
-.roots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-@media (min-width: 980px) { .roots { grid-template-columns: repeat(4, 1fr); } }
-.roots button, .quals button { border: 1px solid var(--glass-edge); background: rgba(255, 240, 220, .08); border-radius: 14px; cursor: pointer; transition: transform .2s var(--spring); }
-.roots button { height: 56px; font: 800 22px/1 var(--display); }
-.roots button:active, .quals button:active { transform: scale(.92); }
-.roots button.on, .quals button.on { background: var(--coral); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(255, 111, 97, .4); }
-.quals { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.quals:last-child { margin-bottom: 0; }
-.quals button { min-height: 44px; padding: 0 14px; font: 700 17px/1 var(--display); }
-.stage { display: grid; grid-template-columns: minmax(240px, 330px) minmax(0, 1fr); gap: 22px; align-items: center; }
-@media (max-width: 640px) { .stage { grid-template-columns: 1fr; } }
-.dwrap { position: relative; touch-action: pan-y; }
-.dwrap .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(59, 31, 43, .75); color: #fff; cursor: pointer; font: 800 22px/1 var(--display); }
-.dwrap .arrow.l { left: -8px; } .dwrap .arrow.r { right: -8px; }
-.diagram { width: 100%; display: block; }
-.cname { font: 800 clamp(60px, 7.5vw, 104px)/.92 var(--display); letter-spacing: -.04em; }
-.cfull { font: 600 19px/1.3 var(--body); color: var(--koa-ink2); margin: 6px 0 14px; }
-.tones { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.tone { border: 0; border-radius: 14px; padding: 7px 12px 6px; background: rgba(255, 240, 220, .14); cursor: pointer; text-align: center; min-width: 54px; }
-.tone b { display: block; font: 800 22px/1 var(--display); }
-.tone small { font: 700 12px/1 var(--mono); color: var(--koa-ink2); }
-.glass .tone small { color: var(--mute); }
-.tone.root { background: var(--sun); color: var(--plum); } .tone.root small { color: var(--plum); }
-.dots { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
-.dots button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 240, 220, .16); cursor: pointer; font: 700 13px/1 var(--mono); color: var(--koa-ink); }
-.dots button.on { background: var(--sun); color: var(--plum); }
-.minis { display: flex; gap: 10px; flex-wrap: wrap; }
-.mini { border: 0; border-radius: 16px; padding: 8px 8px 6px; background: rgba(255, 240, 220, .1); cursor: pointer; text-align: center; position: relative; transition: transform .2s var(--spring), background .2s; color: inherit; }
-.mini:active { transform: scale(.95); }
-.mini b { display: block; font: 800 19px/1.1 var(--display); }
-.mini small { display: block; font: 700 12px/1.2 var(--mono); color: var(--mute); margin-bottom: 4px; }
-.mini svg { width: 70px; display: block; margin: 0 auto; }
-.mini.now { background: var(--sun); color: var(--plum); transform: translateY(-4px); }
-.mini.now small { color: var(--plum); }
-.mini .x { position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--plum); color: #fff; font: 700 15px/1 var(--body); cursor: pointer; }
-.empty { color: var(--mute); font-size: 15px; padding: 10px 0; }
+/* ---------------------------------------------------------------- fit: on an iPad, Chords and Scales fill the screen exactly
+   --avail is the window height under the top bar (set by script). Everything inside shrinks to it; nothing scrolls. */
+.fit { display: grid; gap: 14px; }
+@media (min-width: 760px) { .fit { height: var(--avail, calc(100vh - 90px)); } }
+.chpage .tools { grid-area: tools; }
+.tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.dd { -webkit-appearance: none; appearance: none; font: 700 17px/1 var(--display); color: var(--ink); cursor: pointer; min-height: 46px;
+  border: 1px solid var(--glass-edge); border-radius: 99px; padding: 0 40px 0 18px; max-width: 100%;
+  background: var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffc857' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.dd.big { font-size: 22px; min-height: 52px; }
+.dd option, .dd optgroup { color: #222; }
+.mood { font: italic 500 17px/1.2 var(--body); color: var(--ink2); }
+.panel { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; min-height: 0; padding: 12px 14px 14px; }
+.panel .label { margin: 0; display: flex; gap: 10px; align-items: center; }
+.panel .label .seg button { padding: 4px 11px; min-height: 30px; font-size: 13px; text-transform: none; letter-spacing: 0; }
+.cards { display: grid; gap: 8px; min-height: 0; grid-template-columns: repeat(var(--c, 4), minmax(0, 1fr)); grid-template-rows: repeat(var(--r, 3), minmax(0, 1fr)); }
+.cc { border: 0; border-radius: 14px; background: rgba(255, 240, 220, .09); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 6px 4px 5px;
+  cursor: pointer; color: inherit; min-height: 0; transition: transform .2s var(--spring), background .2s; }
+.cc:active { transform: scale(.95); }
+.cc b { font: 800 clamp(14px, 1.5vw, 19px)/1.1 var(--display); }
+.cc svg { width: 100%; height: 100%; min-height: 0; display: block; }
+.cc small { font: 700 11px/1.2 var(--mono); color: var(--mute); }
+.cc.on { background: var(--sand); color: var(--sand-ink); box-shadow: 0 0 0 3px var(--coral); }
+.cc.on small { color: var(--sand-ink2); }
+.cc:not(.on) svg text.ft { fill: var(--ink2); } .cc:not(.on) svg text.ft.rt { fill: #ff9a8a; }
+@media (max-width: 759px) { .cards { grid-template-rows: none; grid-auto-rows: 150px; } }
+
+/* ---------------------------------------------------------------- chords: a stage and panels, like Fretloom */
+.chpage { grid-template-columns: 1fr; }
+@media (min-width: 760px) {
+  .chpage { grid-template-columns: minmax(240px, 300px) minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, .6fr);
+    grid-template-areas: "tools tools tools" "stage fam same" "stage key key"; } }
+@media (min-width: 760px) and (orientation: portrait) {
+  .chpage { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas: "tools tools" "stage fam" "same key"; } }
+.stage { grid-area: stage; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 10px; min-height: 0; padding: 16px; }
+.stage .sand { min-height: 0; display: grid; place-items: center; padding: 8px; cursor: pointer; }
+.stage .diagram { width: 100%; height: 100%; max-height: 100%; }
+.cname { font: 800 clamp(44px, 5vw, 66px)/.95 var(--display); letter-spacing: -.035em; }
+.cfull { font: 600 15px/1.2 var(--body); color: var(--koa-ink2); margin-top: 2px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: baseline; }
+.facts .label { margin: 0; font-size: 11px; }
+.facts span { font: 800 17px/1 var(--mono); letter-spacing: .08em; }
+.facts .nts { display: flex; gap: 10px; flex-wrap: wrap; }
+.facts .nts i { font-style: normal; text-align: center; font: 800 17px/1 var(--display); }
+.facts .nts i small { display: block; font: 700 10px/1.3 var(--mono); color: var(--koa-ink2); }
+.shapenav { display: flex; align-items: center; gap: 8px; }
+.shapenav button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(40, 14, 2, .3); color: #fff; font: 800 22px/1 var(--display); cursor: pointer; }
+.shapenav button:disabled { opacity: .3; }
+.shapenav span { flex: 1; text-align: center; font: 700 15px/1.2 var(--body); color: var(--koa-ink2); }
+.fam { grid-area: fam; } .same { grid-area: same; } .keyp { grid-area: key; }
 
 /* ---------------------------------------------------------------- fretboard */
 .board { display: block; width: 100%; }
@@ -141,8 +152,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.01
 .bwrap .board { min-width: 900px; }
 
 /* ---------------------------------------------------------------- rhythm */
-.lane { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; margin: 14px 0; }
-.stroke { aspect-ratio: 1 / 1.1; border-radius: 18px; display: grid; place-items: center; background: rgba(255, 240, 220, .08); border: 1.5px dashed rgba(255, 240, 220, .2); transition: transform .12s, background .12s; position: relative; }
+.lane { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; margin: 12px 0; }
+.panel .label { flex-wrap: wrap; }
+.stroke { aspect-ratio: 1 / .9; max-height: 18vh; border-radius: 18px; display: grid; place-items: center; background: rgba(255, 240, 220, .08); border: 1.5px dashed rgba(255, 240, 220, .2); transition: transform .12s, background .12s; position: relative; }
 .stroke.has { border-style: solid; background: rgba(255, 240, 220, .14); }
 .stroke svg { width: 50%; height: 50%; }
 .stroke .cnt { position: absolute; bottom: 6px; font: 700 12px/1 var(--mono); color: var(--koa-ink2); opacity: .8; }
@@ -153,15 +165,22 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; hei
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; border-radius: 50%; background: var(--sun); border: 3px solid var(--plum); cursor: pointer; }
 
 /* ---------------------------------------------------------------- scales */
-.scontrols { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: var(--gap); }
-@media (min-width: 980px) { .scontrols { grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; } .scontrols .label { margin: 0; } }
-.sinfo { display: grid; gap: var(--gap); grid-template-columns: 1fr; margin-top: var(--gap); }
-@media (min-width: 980px) { .sinfo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
+.scpage { grid-template-rows: auto auto minmax(0, 1fr); }
+.scbottom { display: grid; gap: 14px; grid-template-columns: 1fr; min-height: 0; }
+@media (min-width: 760px) { .scbottom { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
+@media (min-width: 760px) and (orientation: portrait) { .scbottom { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } }
+.boardp { padding: 14px 16px; }
+.boardp .sand { padding: 8px 10px 4px; }
 .steps { display: flex; gap: 6px; flex-wrap: wrap; }
 .steps span { font: 800 14px/1 var(--mono); padding: 7px 10px; border-radius: 10px; background: rgba(255, 240, 220, .12); }
 .steps span.h { background: rgba(255, 111, 97, .35); }
-.winbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-.winbar .pos { font: 800 18px/1 var(--display); min-width: 120px; text-align: center; color: var(--sand-ink); }
+.winbar { display: flex; gap: 8px; align-items: center; }
+.winbar .pos { font: 800 16px/1 var(--display); min-width: 96px; text-align: center; }
+.tones { display: flex; gap: 8px; flex-wrap: wrap; }
+.tone { border: 0; border-radius: 14px; padding: 7px 12px 6px; background: rgba(255, 240, 220, .14); cursor: pointer; text-align: center; min-width: 50px; }
+.tone b { display: block; font: 800 20px/1 var(--display); }
+.tone small { font: 700 12px/1 var(--mono); color: var(--mute); }
+.tone.root { background: var(--sun); color: var(--plum); } .tone.root small { color: var(--plum); }
 
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; color: var(--ink);
   background: var(--glass); border: 1px solid var(--glass-edge); padding: 10px 18px; border-radius: 99px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
@@ -224,13 +243,20 @@ const QUALS = [
   { id: '7b9', sfx: '7♭9', long: 'seventh flat nine, no 5th', iv: [0, 4, 10, 1] },
 ];
 const Q = Object.fromEntries(QUALS.map(q => [q.id, q]));
-const FAMILIES = [
-  { name: 'Triads', ids: ['maj', 'm', 'dim', 'aug'] },
-  { name: 'Sevenths', ids: ['7', 'maj7', 'm7', 'm7b5', 'dim7', 'mmaj7'] },
-  { name: 'Sixths & suspended', ids: ['6', 'm6', 'sus2', 'sus4', '7sus4'] },
-  { name: 'Added & extended', ids: ['add9', 'madd9', '9', 'maj9', 'm9'] },
-  { name: 'Altered', ids: ['7#5', '7b9'] },
-];
+// chord families, as Fretloom groups them: one quality each, every root at once
+const FAMS = [
+  ['Basics', 'maj', 'Major', 'bright, settled'], ['Basics', 'm', 'Minor', 'dark, tender'], ['Basics', '7', 'Dominant 7', 'bluesy · pulls to the next chord'],
+  ['Basics', 'm7', 'Minor 7', 'soft, jazzy'], ['Basics', 'maj7', 'Major 7', 'dreamy, floating'],
+  ['Colour', 'sus4', 'Sus4', 'open · wants to resolve'], ['Colour', 'sus2', 'Sus2', 'airy, unresolved'], ['Colour', '7sus4', '7sus4', 'gospel, hanging'],
+  ['Colour', '6', 'Sixth', 'sweet, vintage'], ['Colour', 'm6', 'Minor 6', 'noir, bittersweet'], ['Colour', 'add9', 'Add9', 'shimmering'], ['Colour', 'madd9', 'Minor add9', 'wistful'],
+  ['Extended', '9', 'Dominant 9', 'smooth, funky'], ['Extended', 'maj9', 'Major 9', 'lush'], ['Extended', 'm9', 'Minor 9', 'mellow, neo-soul'],
+  ['Tension', 'dim', 'Diminished', 'tense, for one beat'], ['Tension', 'dim7', 'Diminished 7', 'suspense, passing'], ['Tension', 'm7b5', 'Half-diminished', 'moody · leads to V'],
+  ['Tension', 'aug', 'Augmented', 'unsettled, rising'], ['Tension', '7#5', 'Augmented 7', 'dramatic pull'], ['Tension', '7b9', 'Dominant 7♭9', 'dark, Spanish'], ['Tension', 'mmaj7', 'Minor-major 7', 'spy film'],
+].map(([g, id, name, mood]) => ({ g, id, name, mood }));
+const FAM = Object.fromEntries(FAMS.map(f => [f.id, f]));
+const ROOT_ORDER = [0, 2, 4, 5, 7, 9, 11, 10, 3, 8, 1, 6];                 // C D E F G A B, then B♭ E♭ A♭ D♭ F♯
+const SAME = ['maj', 'm', '7', 'm7', 'maj7', 'sus4', '6', 'add9', 'dim'];
+const MINORISH = new Set(['m', 'm7', 'm6', 'madd9', 'm9', 'mmaj7', 'dim', 'm7b5', 'dim7']);
 const SFX = Object.fromEntries(QUALS.map(q => [q.sfx, q.id]));
 const chordName = (root, qid) => KEYS[root] + Q[qid].sfx;
 const parseChord = name => { const m = name.match(/^([A-G][♭♯]?)(.*)$/); return { root: pcOf(m[1]), q: SFX[m[2]] || 'maj' }; };
@@ -419,7 +445,7 @@ function diagramSVG(v, opts = {}) {
   for (let k = 0; k <= rows; k++) s += `<line x1="${x0}" x2="${x1}" y1="${y0 + k * fh}" y2="${y0 + k * fh}" stroke="#8a5a32" stroke-width="${k === 0 && base === 1 ? 7 : 2}" stroke-linecap="round"/>`;
   [3, 5, 7, 10, 12].forEach(m => { const r = m - base; if (r >= 0 && r < rows) s += `<circle cx="100" cy="${y0 + (r + .5) * fh}" r="5" fill="#fff5e6" opacity=".8"/>`; });
   for (let i = 0; i < 4; i++) s += `<line x1="${sx(i)}" x2="${sx(i)}" y1="${y0}" y2="${y0 + fh * rows}" stroke="#5a3418" stroke-width="${2.6 - i * .3}"/>`;
-  if (base > 1) s += `<text x="${x0 - 16}" y="${y0 + fh * .65}" font-size="${opts.mini ? 24 : 18}" font-weight="800" fill="#5a3418" text-anchor="end">${base}</text>`;
+  if (base > 1) s += `<text class="ft" x="${x0 - 16}" y="${y0 + fh * .65}" font-size="${opts.mini ? 24 : 18}" font-weight="800" fill="#5a3418" text-anchor="end">${base}</text>`;
   if (v.barre) { const [bf, a, b] = v.barre, y = y0 + (bf - base + .5) * fh; s += `<rect x="${sx(a) - 16}" y="${y - 16}" width="${sx(b) - sx(a) + 32}" height="32" rx="16" fill="#ff6f61" stroke="#3b1f2b" stroke-width="2"/>`; }
   f.forEach((fr, i) => {
     const pc = (STRINGS[i].midi + fr) % 12, root = opts.root != null && pc === opts.root, lab = opts.labels === 'iv' ? ivName((pc - opts.root + 12) % 12, true) : fing[i] || '';
@@ -428,7 +454,8 @@ function diagramSVG(v, opts = {}) {
     s += `<circle cx="${sx(i)}" cy="${y}" r="16" fill="${root ? '#ffc857' : '#ff6f61'}" stroke="#3b1f2b" stroke-width="${inBarre && !root ? 0 : 2}"/>`;
     if (!opts.mini && lab) s += `<text x="${sx(i)}" y="${y + 6}" font-size="${opts.labels === 'iv' ? 15 : 17}" font-weight="800" text-anchor="middle" fill="${root ? '#3b1f2b' : '#fff'}">${lab}</text>`;
   });
-  if (!opts.mini) STRINGS.forEach((st, i) => s += `<text x="${sx(i)}" y="${H - 4}" font-size="16" font-weight="700" text-anchor="middle" fill="#5a3418">${st.n}</text>`);
+  if (!opts.mini) STRINGS.forEach((st, i) => { const pc = (st.midi + f[i]) % 12, nt = opts.foot === 'notes';
+    s += `<text class="ft${nt && pc === opts.root ? ' rt' : ''}" x="${sx(i)}" y="${H - 4}" font-size="${nt ? 19 : 16}" font-weight="800" text-anchor="middle" fill="${nt && pc === opts.root ? '#d2463a' : '#5a3418'}">${nt ? KEYS[pc] : st.n}</text>`; });
   return s + '</svg>';
 }
 // the uke neck as tab shows it: A string on top, G at the bottom
@@ -455,12 +482,7 @@ function boardSVG(marks, o = {}) {
 const arrowSVG = d => d === 'D' ? '<svg viewBox="0 0 40 40"><path d="M20 4v28M9 22l11 12 11-12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   : d === 'U' ? '<svg viewBox="0 0 40 40"><path d="M20 36V8M9 18L20 6l11 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>'
   : d === 'X' ? '<svg viewBox="0 0 40 40"><path d="M9 9l22 22M31 9L9 31" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>' : '';
-const miniCard = (name, f, extra = '', sub = '', cls = '') => { const p = parseChord(name);
-  return `<button class="mini ${cls}" ${extra}><b>${name}</b>${sub ? `<small>${sub}</small>` : ''}${diagramSVG({ f, fing: [0, 0, 0, 0] }, { mini: true, root: p.root, cls: '' })}</button>`; };
 
-/* ================================================================ the chord sheet, shared by Chords and Rhythm */
-let sheet = store.get('sheet', []).filter(x => x && Array.isArray(x.f) && x.name);
-const saveSheet = () => store.set('sheet', sheet);
 const resolve = name => { const { root, q } = parseChord(name); return voicings(root, q)[0]; };
 
 /* ================================================================ pages */
@@ -478,192 +500,154 @@ function route() {
   const v = document.createElement('section'); v.className = 'view'; $('#main').replaceChildren(v); PAGES[id][1](v); window.scrollTo(0, 0);
 }
 
+// how many columns let n cards sit largest in a w×h box (cards about 0.78 as wide as tall)
+function fitCards(box) {
+  const n = box.children.length; if (!n) return;
+  const w = box.clientWidth, hgt = box.clientHeight || 400; let best = 1, top = 0;
+  for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), cw = w / c, ch = hgt / r, s = Math.min(cw, ch * .78); if (s > top + .5) { top = s; best = c; } }
+  box.style.setProperty('--c', best); box.style.setProperty('--r', Math.ceil(n / best));
+}
+const fitAll = v => v.querySelectorAll('.cards').forEach(fitCards);
+// a chord card: name, shape with fingers, its notes under the strings
+const card = (root, qid, f, attrs = '', sub = '', on = false) =>
+  `<button class="cc ${on ? 'on' : ''}" ${attrs}><b>${chordName(root, qid)}</b>${diagramSVG(f ? { f, ...(fingerShape(f) || { fing: [0, 0, 0, 0] }) } : voicings(root, qid)[0], { root, foot: 'notes', cls: '' })}${sub ? `<small>${sub}</small>` : ''}</button>`;
+
 function renderChords(v) {
-  let root = store.get('croot', 0), qid = store.get('cq', 'maj'), vi = 0, labels = store.get('clabels', 'fing');
-  if (!Q[qid]) qid = 'maj';
-  let keyMode = store.get('ckeymode', 'Major'), sev = store.get('csev', false), playingSheet = false;
-  v.innerHTML = `<div class="cgrid">
-    <aside class="picker">
-      <div class="glass"><div class="label">Root</div><div class="roots" id="roots"></div></div>
-      <div class="glass" id="fams"></div>
-    </aside>
-    <div class="grid">
-      <div class="koa stage">
-        <div class="dwrap" id="dwrap"><div class="sand" id="diag"></div><button class="arrow l" id="prev" aria-label="Previous shape">‹</button><button class="arrow r" id="next" aria-label="Next shape">›</button></div>
-        <div>
-          <div class="cname" id="cname"></div><div class="cfull" id="cfull"></div>
-          <div class="tones" id="tones"></div>
-          <div class="label">Shapes</div><div class="dots" id="dots"></div>
-          <div class="row"><button class="btn" id="strum">Strum</button><button class="btn alt" id="arp">Arpeggio</button><button class="btn ghost" id="add">+ Sheet</button>
-            <div class="seg" id="labseg"><button data-l="fing">Fingers</button><button data-l="iv">Intervals</button></div></div>
-        </div>
-      </div>
-      <div class="koa"><div class="label">On the neck</div><div class="sand bwrap" id="neck"></div></div>
-      <div class="glass"><div class="row"><div class="label" style="margin:0">Sheet</div><div class="spacer"></div>
-        <button class="btn small" id="playsheet">Play</button><button class="btn small ghost" id="clearsheet">Clear</button></div>
-        <div class="minis" id="sheet" style="margin-top:14px"></div></div>
-      <div class="glass"><div class="row"><div class="label" style="margin:0">In the key of</div><div class="spacer"></div>
-        <div class="seg" id="kmode"><button data-k="Major">Major</button><button data-k="Natural minor">Minor</button></div>
-        <div class="seg" id="ksev"><button data-s="0">Triads</button><button data-s="1">Sevenths</button></div></div>
-        <div class="seg" id="kkey" style="margin-top:12px"></div>
-        <div class="minis" id="keyrow" style="margin-top:14px"></div></div>
-    </div></div>`;
-  $('#roots').innerHTML = KEYS.map((n, i) => `<button data-r="${i}">${n}</button>`).join('');
-  $('#fams').innerHTML = FAMILIES.map(fm => `<div class="label">${fm.name}</div><div class="quals">${fm.ids.map(id => `<button data-q="${id}"></button>`).join('')}</div>`).join('');
-  $('#kkey').innerHTML = KEYS.map((n, i) => `<button data-i="${i}">${n}</button>`).join('');
+  let root = store.get('croot', 0), qid = store.get('cq', 'maj'), vi = 0, capo = store.get('capo', 0), sev = store.get('csev', false);
+  if (!FAM[qid]) qid = 'maj';
+  const groups = [...new Set(FAMS.map(f => f.g))];
+  v.innerHTML = `<div class="fit chpage">
+    <div class="tools"><select class="dd big" id="fam" aria-label="Chord family">${groups.map(g => `<optgroup label="${g}">${FAMS.filter(f => f.g === g).map(f => `<option value="${f.id}">${f.name}</option>`).join('')}</optgroup>`).join('')}</select>
+      <span class="mood" id="mood"></span><span class="spacer"></span>
+      <select class="dd" id="capo" aria-label="Capo">${[0, 1, 2, 3, 4, 5].map(c => `<option value="${c}">${c ? 'Capo ' + c : 'No capo'}</option>`).join('')}</select></div>
+    <div class="koa stage">
+      <div><div class="cname" id="cname"></div><div class="cfull" id="cfull"></div></div>
+      <div class="sand" id="diag" role="button" aria-label="Strum"></div>
+      <div class="shapenav"><button id="prev" aria-label="Previous shape">‹</button><span id="shape"></span><button id="next" aria-label="Next shape">›</button></div>
+      <div class="facts" id="facts"></div>
+      <div class="row"><button class="btn" id="strum" style="flex:1">Strum</button><button class="btn alt" id="arp" style="flex:1">Arpeggio</button></div>
+    </div>
+    <div class="glass panel fam"><div class="label" id="famlabel"></div><div class="cards" id="famcards"></div></div>
+    <div class="glass panel same"><div class="label" id="samelabel"></div><div class="cards" id="samecards"></div></div>
+    <div class="glass panel keyp"><div class="label"><span id="keylabel"></span><span class="spacer"></span><span class="seg" id="ksev"><button data-s="0">Triads</button><button data-s="1">Sevenths</button></span></div><div class="cards" id="keycards"></div></div>
+  </div>`;
+  const play = (f, arp) => { const g = f.map(x => x + capo); arp ? Snd.arp(g) : Snd.strum(g); };
   const cur = () => voicings(root, qid)[vi];
   const draw = sound => {
-    store.set('croot', root); store.set('cq', qid); store.set('clabels', labels);
+    store.set('croot', root); store.set('cq', qid); store.set('capo', capo); store.set('csev', sev);
     const vs = voicings(root, qid); vi = Math.max(0, Math.min(vi, vs.length - 1)); const vc = vs[vi], q = Q[qid];
-    v.querySelectorAll('#roots button').forEach(b => b.classList.toggle('on', +b.dataset.r === root));
-    v.querySelectorAll('#fams button').forEach(b => { b.textContent = KEYS[root] + Q[b.dataset.q].sfx; b.classList.toggle('on', b.dataset.q === qid); });
-    v.querySelectorAll('#labseg button').forEach(b => b.classList.toggle('on', b.dataset.l === labels));
+    $('#fam').value = qid; $('#capo').value = capo; $('#mood').textContent = FAM[qid].mood;
     $('#cname').textContent = chordName(root, qid);
-    $('#cfull').textContent = `${KEYS[root]} ${q.long}` + (vc ? (Math.max(...vc.f) <= 4 ? ' · open position' : ` · fret ${vc.lo}`) : '');
-    $('#tones').innerHTML = q.iv.map(x => `<button class="tone ${x === 0 ? 'root' : ''}" data-m="${60 + (root + x) % 12}"><b>${KEYS[(root + x) % 12]}</b><small>${ivName(x, true)}</small></button>`).join('');
-    v.querySelectorAll('#tones .tone').forEach(b => b.onclick = () => Snd.pluck(+b.dataset.m, 0, .85));
-    $('#dots').innerHTML = vs.map((s, i) => `<button data-i="${i}" class="${i === vi ? 'on' : ''}" aria-label="Shape ${i + 1}, ${Math.max(...s.f) <= 4 ? 'open position' : 'fret ' + s.lo}">${i + 1}</button>`).join('');
-    v.querySelectorAll('#dots button').forEach(b => b.onclick = () => { vi = +b.dataset.i; draw(true); });
-    if (!vc) { $('#diag').innerHTML = '<p style="padding:30px;text-align:center">No playable shape.</p>'; $('#neck').innerHTML = ''; return; }
-    $('#diag').innerHTML = diagramSVG(vc, { root, labels, label: chordName(root, qid) + ' chord' });
-    $('#prev').style.visibility = vi > 0 ? 'visible' : 'hidden'; $('#next').style.visibility = vi < vs.length - 1 ? 'visible' : 'hidden';
-    const pcs = new Set(q.iv.map(x => (x + root) % 12)), marks = [];
-    for (let s = 0; s < 4; s++) for (let f = 0; f <= 15; f++) { const pc = (STRINGS[s].midi + f) % 12; if (!pcs.has(pc)) continue;
-      const on = vc.f[s] === f, isRoot = pc === root, iv = ivName((pc - root + 12) % 12, true);
-      marks.push(on ? { s, f, fill: isRoot ? '#ffc857' : '#ff6f61', ink: isRoot ? '#3b1f2b' : '#fff', text: iv, ring: true }
-                    : { s, f, fill: isRoot ? '#e7b24c' : '#c98a6a', ink: '#fff', text: iv, r: 15 }); }
-    $('#neck').innerHTML = boardSVG(marks, { label: chordName(root, qid) + ' chord tones on the neck' });
-    v.querySelectorAll('#neck .nt').forEach(g => g.addEventListener('pointerdown', () => Snd.pluck(+g.dataset.m, 0, .85)));
-    if (sound) Snd.strum(vc.f);
-  };
-  const drawSheet = (now = -1) => {
-    $('#sheet').innerHTML = sheet.length ? sheet.map((c, i) => miniCard(c.name, c.f, `data-i="${i}"`, String(i + 1), i === now ? 'now' : '').replace('</button>', `<span class="x" data-x="${i}" role="button" aria-label="Remove">×</span></button>`)).join('')
-      : '<div class="empty">Empty</div>';
-    v.querySelectorAll('#sheet .x').forEach(x => Object.assign(x.style, { display: 'grid', placeItems: 'center' }));
-    v.querySelectorAll('#sheet .mini').forEach(el => el.onclick = e => {
-      if (e.target.dataset.x != null) { sheet.splice(+e.target.dataset.x, 1); saveSheet(); drawSheet(); return; }
-      const c = sheet[+el.dataset.i], p = parseChord(c.name); root = p.root; qid = p.q; vi = Math.max(0, voicings(root, qid).findIndex(x => shapeKey(x.f) === shapeKey(c.f))); draw(true); });
-  };
-  const drawKey = () => {
-    const key = store.get('key', 0);
-    v.querySelectorAll('#kmode button').forEach(b => b.classList.toggle('on', b.dataset.k === keyMode));
+    $('#cfull').textContent = `${KEYS[root]} ${q.long}` + (capo ? ` · sounds ${chordName((root + capo) % 12, qid)}` : '');
+    $('#diag').innerHTML = vc ? diagramSVG(vc, { root, foot: 'notes', label: chordName(root, qid) + ' chord' }) : '';
+    $('#shape').textContent = vc ? `Shape ${vi + 1} of ${vs.length} · ${Math.max(...vc.f) <= 4 ? 'open position' : 'fret ' + vc.lo}` : '';
+    $('#prev').disabled = vi === 0; $('#next').disabled = vi >= vs.length - 1;
+    $('#facts').innerHTML = vc ? `<div class="label">Notes</div><div class="nts">${q.iv.map(x => `<i>${KEYS[(root + x) % 12]}<small>${ivName(x, true)}</small></i>`).join('')}</div>
+      <div class="label">Frets</div><span>${vc.f.join(' ')}</span><div class="label">Fingers</div><span>${vc.fing.map(x => x || '○').join(' ')}</span>` : '';
+    $('#famlabel').textContent = FAM[qid].name;
+    $('#famcards').innerHTML = ROOT_ORDER.map(r => card(r, qid, null, `data-r="${r}"`, capo ? 'sounds ' + KEYS[(r + capo) % 12] : '', r === root)).join('');
+    $('#samelabel').textContent = `Same root · ${KEYS[root]}`;
+    $('#samecards').innerHTML = SAME.map(id => card(root, id, null, `data-q="${id}"`, FAM[id].name, id === qid)).join('');
+    const minor = MINORISH.has(qid), ds = diatonic(root, minor ? 'Natural minor' : 'Major', sev);
+    $('#keylabel').textContent = `In the key of ${KEYS[root]}${minor ? ' minor' : ''}`;
     v.querySelectorAll('#ksev button').forEach(b => b.classList.toggle('on', +b.dataset.s === +sev));
-    v.querySelectorAll('#kkey button').forEach(b => b.classList.toggle('on', +b.dataset.i === key));
-    $('#keyrow').innerHTML = diatonic(key, keyMode, sev).map(d => miniCard(chordName(d.root, d.qid), voicings(d.root, d.qid)[0].f, `data-r="${d.root}" data-q="${d.qid}"`, d.rn)).join('');
-    v.querySelectorAll('#keyrow .mini').forEach(b => b.onclick = () => { root = +b.dataset.r; qid = b.dataset.q; vi = 0; draw(true); });
+    $('#keycards').innerHTML = ds.map((d, i) => card(d.root, d.qid, null, `data-r="${d.root}" data-q="${d.qid}"`, d.rn, i === 0 && d.qid === qid)).join('');
+    fitAll(v);
+    if (sound && vc) play(vc.f);
   };
-  v.querySelector('#roots').onclick = e => { if (e.target.dataset.r) { root = +e.target.dataset.r; vi = 0; draw(true); } };
-  v.querySelector('#fams').onclick = e => { if (e.target.dataset.q) { qid = e.target.dataset.q; vi = 0; draw(true); } };
-  v.querySelector('#labseg').onclick = e => { if (e.target.dataset.l) { labels = e.target.dataset.l; draw(false); } };
-  v.querySelector('#kmode').onclick = e => { if (e.target.dataset.k) { keyMode = e.target.dataset.k; store.set('ckeymode', keyMode); drawKey(); } };
-  v.querySelector('#ksev').onclick = e => { if (e.target.dataset.s) { sev = e.target.dataset.s === '1'; store.set('csev', sev); drawKey(); } };
-  v.querySelector('#kkey').onclick = e => { if (e.target.dataset.i) { store.set('key', +e.target.dataset.i); drawKey(); } };
+  $('#fam').onchange = e => { qid = e.target.value; vi = 0; draw(true); };
+  $('#capo').onchange = e => { capo = +e.target.value; draw(false); };
+  $('#famcards').onclick = e => { const b = e.target.closest('.cc'); if (!b) return; root = +b.dataset.r; vi = 0; draw(true); };
+  $('#samecards').onclick = e => { const b = e.target.closest('.cc'); if (!b) return; qid = b.dataset.q; vi = 0; draw(true); };
+  $('#keycards').onclick = e => { const b = e.target.closest('.cc'); if (!b) return; root = +b.dataset.r; qid = FAM[b.dataset.q] ? b.dataset.q : 'maj'; vi = 0; draw(true); };
+  $('#ksev').onclick = e => { if (e.target.dataset.s) { sev = e.target.dataset.s === '1'; draw(false); } };
   const step = d => { const n = voicings(root, qid).length, nv = vi + d; if (nv < 0 || nv >= n) return; vi = nv; draw(true); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
-  swipe($('#dwrap'), () => step(1), () => step(-1));
-  $('#diag').onclick = () => cur() && Snd.strum(cur().f);
-  $('#strum').onclick = () => cur() && Snd.strum(cur().f);
-  $('#arp').onclick = () => cur() && Snd.arp(cur().f);
-  $('#add').onclick = () => { const c = cur(); if (!c) return; sheet.push({ name: chordName(root, qid), f: c.f }); saveSheet(); drawSheet(); };
-  let cleared = null;
-  $('#clearsheet').onclick = () => {
-    if (!sheet.length && cleared) { sheet = cleared; cleared = null; saveSheet(); drawSheet(); $('#clearsheet').textContent = 'Clear'; return; }
-    if (!sheet.length) return; cleared = sheet; sheet = []; saveSheet(); drawSheet(); $('#clearsheet').textContent = 'Undo';
-  };
-  const stopSheet = () => { stopAll(); playingSheet = false; $('#playsheet').textContent = 'Play'; drawSheet(); };
-  $('#playsheet').onclick = () => {
-    if (playingSheet) return stopSheet(); if (!sheet.length) return;
-    playingSheet = true; $('#playsheet').textContent = 'Stop';
-    const list = sheet.slice();
-    Clock.start(store.get('bpm', 80), (st, when) => { if (st % 2) return; const beat = (st / 2) % 4, bar = Math.floor(st / 8) % list.length;
-      Snd.click(when, beat === 0); Snd.strum(list[bar].f, 'D', when, beat === 0 ? .7 : .5);
-      if (beat === 0) atTime(when, () => drawSheet(bar)); });
-  };
+  swipe($('#diag'), () => step(1), () => step(-1));
+  $('#diag').onclick = () => cur() && play(cur().f);
+  $('#strum').onclick = () => cur() && play(cur().f);
+  $('#arp').onclick = () => cur() && play(cur().f, true);
   const onKey = e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); };
-  window.addEventListener('keydown', onKey); leaveHook = () => window.removeEventListener('keydown', onKey);
-  draw(false); drawSheet(); drawKey();
+  const ro = new ResizeObserver(() => fitAll(v)); v.querySelectorAll('.cards').forEach(c => ro.observe(c));
+  window.addEventListener('keydown', onKey); leaveHook = () => { window.removeEventListener('keydown', onKey); ro.disconnect(); };
+  draw(false);
 }
 
 function renderScales(v) {
   let key = store.get('key', 0), sc = store.get('scale', 'Major'), lab = store.get('slab', 'notes'), lefty = store.get('lefty', false), win = store.get('swin', -1), sev = store.get('ssev', false);
   if (!SCALES[sc]) sc = 'Major';
-  v.innerHTML = `
-  <div class="scontrols glass">
-    <div class="label">Key</div><div class="seg" id="kseg"></div>
-    <div class="label">Scale</div><div class="row" id="sgroups" style="gap:8px"></div>
-    <div class="label">Show</div><div class="row"><div class="seg" id="lseg"><button data-l="notes">Notes</button><button data-l="iv">Intervals</button><button data-l="deg">Degrees</button><button data-l="none">Dots</button></div>
-      <div class="seg" id="hand"><button data-h="0">Right hand</button><button data-h="1">Left hand</button></div></div>
-  </div>
-  <div class="koa">
-    <div class="row" style="margin-bottom:10px"><h2 class="ptitle" id="stitle" style="margin:0"></h2><div class="spacer"></div><button class="btn alt" id="run">Play</button></div>
-    <div class="sand"><div id="board"></div>
-      <div class="winbar"><span class="label" style="margin:0;color:var(--sand-ink2)">Window</span>
-        <button class="btn small" id="wprev" aria-label="Window down">‹</button><span class="pos" id="wpos"></span><button class="btn small" id="wnext" aria-label="Window up">›</button>
-        <button class="btn small alt" id="wall"></button></div></div>
-  </div>
-  <div class="sinfo">
-    <div class="glass"><div class="label">Notes</div><div class="tones" id="snotes"></div><div class="label">Steps</div><div class="steps" id="steps"></div></div>
-    <div class="glass"><div class="row"><div class="label" style="margin:0">Chords</div><div class="spacer"></div><div class="seg" id="dsev"><button data-s="0">Triads</button><button data-s="1">Sevenths</button></div></div>
-      <div class="minis" id="drow" style="margin-top:14px"></div></div>
-  </div>`;
-  $('#kseg').innerHTML = KEYS.map((n, i) => `<button data-i="${i}">${n}</button>`).join('');
-  $('#sgroups').innerHTML = SCALE_GROUPS.map(g => `<div class="seg" aria-label="${g.name}">${g.list.map(([n]) => `<button data-s="${n}">${n}</button>`).join('')}</div>`).join('');
+  v.innerHTML = `<div class="fit scpage">
+    <div class="tools">
+      <select class="dd big" id="key" aria-label="Key">${KEYS.map((n, i) => `<option value="${i}">${n}</option>`).join('')}</select>
+      <select class="dd big" id="scale" aria-label="Scale">${SCALE_GROUPS.map(g => `<optgroup label="${g.name}">${g.list.map(([n]) => `<option>${n}</option>`).join('')}</optgroup>`).join('')}</select>
+      <select class="dd" id="lab" aria-label="Labels"><option value="notes">Notes</option><option value="iv">Intervals</option><option value="deg">Degrees</option><option value="none">Dots</option></select>
+      <select class="dd" id="hand" aria-label="Hand"><option value="0">Right hand</option><option value="1">Left hand</option></select>
+      <span class="spacer"></span><button class="btn alt" id="run">Play</button></div>
+    <div class="koa boardp">
+      <div class="row" style="margin-bottom:8px"><span class="label" style="margin:0">Window</span><div class="winbar"><button class="btn small" id="wprev" aria-label="Window down">‹</button><span class="pos" id="wpos"></span><button class="btn small" id="wnext" aria-label="Window up">›</button><button class="btn small alt" id="wall"></button></div></div>
+      <div class="sand" id="board"></div>
+    </div>
+    <div class="scbottom">
+      <div class="glass panel" style="grid-template-rows:auto auto auto auto;align-content:start"><div class="label">Notes</div><div class="tones" id="snotes"></div><div class="label">Steps</div><div class="steps" id="steps"></div></div>
+      <div class="glass panel"><div class="label"><span id="dlabel">Chords</span><span class="spacer"></span><span class="seg" id="dsev"><button data-s="0">Triads</button><button data-s="1">Sevenths</button></span></div><div class="cards" id="drow"></div></div>
+    </div></div>`;
   const flash = g => { g.classList.add('lit'); setTimeout(() => g.classList.remove('lit'), 280); };
+  const portrait = () => matchMedia('(orientation: portrait)').matches;
   const draw = () => {
     store.set('key', key); store.set('scale', sc); store.set('slab', lab); store.set('lefty', lefty); store.set('swin', win); store.set('ssev', sev);
-    v.querySelectorAll('#kseg button').forEach(b => b.classList.toggle('on', +b.dataset.i === key));
-    v.querySelectorAll('#sgroups button').forEach(b => b.classList.toggle('on', b.dataset.s === sc));
-    v.querySelectorAll('#lseg button').forEach(b => b.classList.toggle('on', b.dataset.l === lab));
-    v.querySelectorAll('#hand button').forEach(b => b.classList.toggle('on', +b.dataset.h === +lefty));
+    $('#key').value = key; $('#scale').value = sc; $('#lab').value = lab; $('#hand').value = lefty ? '1' : '0';
     v.querySelectorAll('#dsev button').forEach(b => b.classList.toggle('on', +b.dataset.s === +sev));
-    $('#stitle').textContent = `${KEYS[key]} ${sc}`;
     const s = SCALES[sc], marks = [];
     for (let si = 0; si < 4; si++) for (let f = 0; f <= 15; f++) { const pc = (STRINGS[si].midi + f) % 12, iv = (pc - key + 12) % 12, d = s.indexOf(iv); if (d < 0) continue;
       const root = iv === 0, text = lab === 'notes' ? KEYS[pc] : lab === 'iv' ? IV[iv] : lab === 'deg' ? String(d + 1) : '';
-      const dim = win >= 0 && !(f >= win && f <= win + 3);
-      marks.push({ s: si, f, fill: root ? '#ffc857' : f === 0 ? '#2ec4b6' : '#ff6f61', ink: root || f === 0 ? '#3b1f2b' : '#fff', text, ring: root, dim }); }
-    $('#board').innerHTML = boardSVG(marks, { lefty, win: win >= 0 ? [win, win + 3] : null, label: `${KEYS[key]} ${sc} on the uke neck` });
+      marks.push({ s: si, f, fill: root ? '#ffc857' : f === 0 ? '#2ec4b6' : '#ff6f61', ink: root || f === 0 ? '#3b1f2b' : '#fff', text, ring: root, dim: win >= 0 && !(f >= win && f <= win + 3) }); }
+    $('#board').innerHTML = boardSVG(marks, { lefty, sh: portrait() ? 92 : 66, win: win >= 0 ? [win, win + 3] : null, label: `${KEYS[key]} ${sc} on the uke neck` });
     v.querySelectorAll('#board .nt').forEach(g => g.addEventListener('pointerdown', () => { Snd.pluck(+g.dataset.m, 0, .85); flash(g); }));
-    $('#wpos').textContent = win < 0 ? 'Whole neck' : win === 0 ? 'Open–3' : `${win}–${win + 3}`;
+    $('#wpos').textContent = win < 0 ? 'Whole neck' : win === 0 ? 'Open–3' : `Frets ${win}–${win + 3}`;
     $('#wall').textContent = win < 0 ? 'Focus' : 'Whole neck';
     $('#snotes').innerHTML = s.map((x, i) => `<button class="tone ${i === 0 ? 'root' : ''}" data-m="${60 + key + x}"><b>${KEYS[(key + x) % 12]}</b><small>${IV[x]}</small></button>`).join('');
     v.querySelectorAll('#snotes .tone').forEach(b => b.onclick = () => Snd.pluck(+b.dataset.m, 0, .85));
     const gaps = s.map((x, i) => (i + 1 < s.length ? s[i + 1] : 12) - x);
     $('#steps').innerHTML = gaps.map(g => `<span class="${g === 1 ? 'h' : ''}">${({ 1: 'H', 2: 'W', 3: 'W+H', 4: '2W', 5: '2W+H' })[g] || g}</span>`).join('');
     const ds = diatonic(key, sc, sev);
-    $('#drow').innerHTML = ds ? ds.map(d => miniCard(chordName(d.root, d.qid), voicings(d.root, d.qid)[0].f, `data-r="${d.root}" data-q="${d.qid}"`, d.rn)).join('')
-      : '<div class="empty">Seven-note scales only</div>';
-    v.querySelectorAll('#drow .mini').forEach(b => b.onclick = () => Snd.strum(voicings(+b.dataset.r, b.dataset.q)[0].f));
+    $('#dlabel').textContent = ds ? `Chords in ${KEYS[key]} ${sc}` : 'Chords · seven-note scales only';
+    $('#drow').innerHTML = ds ? ds.map(d => card(d.root, d.qid, null, `data-r="${d.root}" data-q="${d.qid}"`, d.rn)).join('') : '';
+    fitAll(v);
   };
-  v.querySelector('#kseg').onclick = e => { if (e.target.dataset.i) { key = +e.target.dataset.i; draw(); } };
-  v.querySelector('#sgroups').onclick = e => { if (e.target.dataset.s) { sc = e.target.dataset.s; draw(); } };
-  v.querySelector('#lseg').onclick = e => { if (e.target.dataset.l) { lab = e.target.dataset.l; draw(); } };
-  v.querySelector('#hand').onclick = e => { if (e.target.dataset.h) { lefty = e.target.dataset.h === '1'; draw(); } };
-  v.querySelector('#dsev').onclick = e => { if (e.target.dataset.s) { sev = e.target.dataset.s === '1'; draw(); } };
+  $('#key').onchange = e => { key = +e.target.value; draw(); };
+  $('#scale').onchange = e => { sc = e.target.value; draw(); };
+  $('#lab').onchange = e => { lab = e.target.value; draw(); };
+  $('#hand').onchange = e => { lefty = e.target.value === '1'; draw(); };
+  $('#dsev').onclick = e => { if (e.target.dataset.s) { sev = e.target.dataset.s === '1'; draw(); } };
+  $('#drow').onclick = e => { const b = e.target.closest('.cc'); if (b) Snd.strum(voicings(+b.dataset.r, b.dataset.q)[0].f); };
+  $('#drow').ondblclick = e => { const b = e.target.closest('.cc'); if (b) go('chords', { root: +b.dataset.r, qid: FAM[b.dataset.q] ? b.dataset.q : 'maj' }); };
   $('#wprev').onclick = () => { win = win < 0 ? 0 : Math.max(0, win - 1); draw(); };
   $('#wnext').onclick = () => { win = win < 0 ? 0 : Math.min(12, win + 1); draw(); };
   $('#wall').onclick = () => { win = win < 0 ? 0 : -1; draw(); };
   $('#run').onclick = () => {
     stopAll();
     const t = Snd.ensure().currentTime + .05, els = [...v.querySelectorAll('#board .nt')]; let seq;
-    if (win >= 0) {   // the window, low to high and back
+    if (win >= 0) {
       const inWin = els.filter(g => g.getAttribute('opacity') === '1').sort((a, b) => a.dataset.m - b.dataset.m), uniq = [];
       inWin.forEach(g => { if (!uniq.length || uniq[uniq.length - 1].dataset.m !== g.dataset.m) uniq.push(g); });
       seq = uniq.concat(uniq.slice(0, -1).reverse());
-    } else {          // one octave from the C string, lit where it lies lowest on the neck
+    } else {
       const base = 60 + key, ms = SCALES[sc].map(x => base + x).concat(base + 12);
       const find = m => els.filter(g => +g.dataset.m === m).sort((a, b) => a.dataset.f - b.dataset.f)[0];
       seq = ms.concat(ms.slice(0, -1).reverse()).map(m => find(m) || { dataset: { m }, classList: { add() {}, remove() {} } });
     }
     seq.forEach((g, i) => { const when = t + i * .28; Snd.pluck(+g.dataset.m, when, .8); atTime(when, () => flash(g)); });
   };
+  const ro = new ResizeObserver(() => fitAll(v)); ro.observe($('#drow'));
+  const mq = matchMedia('(orientation: portrait)'), onOr = () => draw(); mq.addEventListener('change', onOr);
+  leaveHook = () => { ro.disconnect(); mq.removeEventListener('change', onOr); };
   draw();
 }
 
 function renderRhythm(v) {
   let pi = Math.min(store.get('pattern', 0), PATTERNS.length - 1), bpm = store.get('bpm', 80), src = store.get('ssrc', 0);
-  v.innerHTML = `
-  <div class="seg" id="pseg" style="margin-bottom:14px"></div>
+  v.innerHTML = `<div class="fit" style="grid-template-rows:auto auto minmax(0,1fr)">
+  <div><div class="seg" id="pseg"></div></div>
   <div class="koa">
     <div class="row"><div><h2 style="font-size:38px" id="pname"></h2><div class="kicker" id="phint" style="margin-top:8px;letter-spacing:.12em"></div></div><div class="spacer"></div>
       <div style="text-align:right"><div class="bpm" id="bpmv"></div><div class="label" style="margin:0">bpm</div></div></div>
@@ -672,8 +656,8 @@ function renderRhythm(v) {
       <div style="flex:1;min-width:220px"><input type="range" id="bpm" min="40" max="180" value="${bpm}" aria-label="Tempo"></div>
       <button class="btn small ghost" id="tap">Tap</button></div>
   </div>
-  <div class="glass" style="margin-top:var(--gap)"><div class="label">Chords · one per bar</div><div class="seg" id="cseg"></div><div class="minis" id="cslots" style="margin-top:14px"></div></div>`;
-  const sources = () => (sheet.length ? [{ name: 'Sheet', items: sheet }] : []).concat(PROGRESSIONS.map(p => ({ name: p.name, items: p.chords.map(n => ({ name: n, f: resolve(n).f })) })));
+  <div class="glass panel"><div class="label"><span>Chords · one per bar</span><span class="seg" id="cseg"></span></div><div class="cards" id="cslots"></div></div></div>`;
+  const sources = () => (PROGRESSIONS.map(p => ({ name: p.name, items: p.chords.map(n => ({ name: n, f: resolve(n).f })) })));
   const items = () => { const ss = sources(); return ss[Math.min(src, ss.length - 1)].items; };
   const pat = () => PATTERNS[pi];
   const drawPat = () => {
@@ -685,19 +669,19 @@ function renderRhythm(v) {
   const drawSrc = () => {
     const ss = sources(); src = Math.min(src, ss.length - 1);
     $('#cseg').innerHTML = ss.map((p, i) => `<button data-i="${i}" class="${i === src ? 'on' : ''}">${p.name}</button>`).join('');
-    $('#cslots').innerHTML = items().map(c => miniCard(c.name, c.f)).join('');
+    $('#cslots').innerHTML = items().map(c => { const p = parseChord(c.name); return card(p.root, p.q, c.f); }).join(''); fitAll(v);
   };
   v.querySelector('#pseg').onclick = e => { if (!e.target.dataset.i) return; pi = +e.target.dataset.i; store.set('pattern', pi); const was = Clock.running; stop(); drawPat(); if (was) play(); };
   v.querySelector('#cseg').onclick = e => { if (!e.target.dataset.i) return; src = +e.target.dataset.i; store.set('ssrc', src); drawSrc(); };
   const setBpm = b => { bpm = Math.max(40, Math.min(180, Math.round(b))); $('#bpmv').textContent = bpm; $('#bpm').value = bpm; store.set('bpm', bpm); if (Clock.running) Clock.setBpm(bpm); };
-  const stop = () => { stopAll(); $('#play').textContent = 'Play'; v.querySelectorAll('.stroke').forEach(s => s.classList.remove('hit')); v.querySelectorAll('#cslots .mini').forEach(s => s.classList.remove('now')); };
+  const stop = () => { stopAll(); $('#play').textContent = 'Play'; v.querySelectorAll('.stroke').forEach(s => s.classList.remove('hit')); v.querySelectorAll('#cslots .cc').forEach(s => s.classList.remove('on')); };
   const play = () => { $('#play').textContent = 'Stop';
     const p = pat(), per = p.trip ? 3 : 2;
     Clock.start(bpm, (step, when) => { const n = p.s.length, i = step % n, list = items(), ci = Math.floor(step / n) % list.length;
       if (i % per === 0) Snd.click(when, i === 0);
       if (p.s[i]) Snd.strum(list[ci].f, p.s[i], when, i === 0 ? .72 : (i % per ? .5 : .6));
       atTime(when, () => { v.querySelectorAll('.stroke').forEach((s, k) => { s.classList.toggle('hit', k === i && !!p.s[i]); s.classList.toggle('beat1', k === 0); });
-        if (i === 0) v.querySelectorAll('#cslots .mini').forEach((s, k) => s.classList.toggle('now', k === ci)); }); }, per); };
+        if (i === 0) v.querySelectorAll('#cslots .cc').forEach((s, k) => s.classList.toggle('on', k === ci)); }); }, per); };
   $('#play').onclick = () => Clock.running ? stop() : play();
   $('#bpm').oninput = e => setBpm(+e.target.value);
   let taps = []; $('#tap').onclick = () => { const t = performance.now(); taps = taps.filter(x => t - x < 2500); taps.push(t); if (taps.length > 1) setBpm(60000 / ((taps[taps.length - 1] - taps[0]) / (taps.length - 1))); };
@@ -724,6 +708,8 @@ $('#nav').onclick = e => { if (e.target.dataset.id) go(e.target.dataset.id); };
 $('#brand').onclick = () => go('chords');
 $('#themebtn').onclick = () => theme(document.documentElement.dataset.theme === 'night' ? 'day' : 'night');
 theme(store.get('theme', 'day'));
+const sizeUp = () => document.documentElement.style.setProperty('--avail', Math.max(480, innerHeight - $('.top').offsetHeight - 18) + 'px');
+sizeUp(); addEventListener('resize', sizeUp);
 window.addEventListener('hashchange', route);
 route();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
