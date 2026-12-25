@@ -1,24 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Koa</title>
-<meta name="claude:search" content="Koa is an offline iPad ukulele reference for chords, scales and rhythm. Every chord in every key with several playable shapes up the neck, scales and modes across fifteen frets with note, interval or degree labels, looping strum patterns, and a Create page that records ideas and names their key and chords. Koa-wood panels over a sunset-lagoon sky with coral and teal accents.">
+<meta name="claude:search" content="Koa is an offline iPad ukulele reference for chords, scales and rhythm. Every chord in every key with several playable shapes up the neck, scales and modes across fifteen frets with note, interval or degree labels, looping strum patterns, and a Create page that records ideas and names their key and chords. Flat deep-teal panels, cream diagrams, coral for what is active and gold for roots.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Koa">
-<meta name="theme-color" content="#14302e">
+<meta name="theme-color" content="#132726">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 /* ================================================================ KOA — the ukulele book's own look
-   A lagoon-at-golden-hour ground, koa-wood panels for what you read, sea-glass for what you steer with,
-   pale sand under diagrams and fretboards, hibiscus coral for what is active, sun gold for roots. */
+   Flat and quiet: a deep-teal ground, one panel tone, cream under diagrams and fretboards,
+   coral for what is active, gold for roots. */
 :root {
-  --sky: radial-gradient(120% 90% at 78% -8%, #ffd08a 0%, #f39a6b 18%, #c9616a 34%, #3d6f73 58%, #14302e 86%);
-  --deep: #14302e; --ink: #fff6ea; --ink2: #f3dcc4; --mute: #c7b7a4;
-  --koa: #8a4a22; --koa2: #a65d2c; --koa-ink: #fff3e4; --koa-ink2: #f6d7b8;
-  --grain: rgba(40, 14, 2, .16); --grain2: rgba(255, 210, 160, .07);
+  --deep: #132726; --ink: #fff6ea; --ink2: #f3dcc4; --mute: #c7b7a4;
+  --koa: #1f3a38; --koa-ink: #fff6ea; --koa-ink2: #c9d6d2;
   --sand: #fbefdc; --sand-ink: #3a2414; --sand-ink2: #7a5a3e;
-  --glass: rgba(10, 40, 40, .42); --glass-edge: rgba(220, 255, 245, .2);
-  --coral: #ff6f61; --lagoon: #2ec4b6; --sun: #ffc857; --plum: #3b1f2b;
+  --glass: #1a3231; --glass-edge: rgba(255, 255, 255, .08);
+  --coral: #ff6f61; --lagoon: #fbefdc; --sun: #ffc857; --plum: #3b1f2b;
   --r-xl: 26px; --r-lg: 18px; --gap: 18px;
   --display: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Avenir Next Rounded', system-ui, sans-serif;
   --body: 'Avenir Next', 'Avenir', system-ui, -apple-system, sans-serif;
@@ -27,17 +25,13 @@
   color-scheme: dark;
 }
 :root[data-theme=night] {
-  --sky: radial-gradient(120% 90% at 78% -8%, #3f5c8a 0%, #24395e 22%, #142640 46%, #0a1622 80%);
-  --deep: #0a1622; --koa: #4a2712; --koa2: #5c3218; --glass: rgba(6, 16, 28, .5);
+  --deep: #0b1416; --koa: #16242a; --glass: #121e22;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; padding: 0; }
 body { background: var(--deep); min-height: 100vh; color: var(--ink); font: 400 17px/1.5 var(--body);
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-body::before { content: ''; position: fixed; inset: 0; z-index: -2; background: var(--sky); pointer-events: none; }
-body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; z-index: -1; pointer-events: none; opacity: .5;
-  background: radial-gradient(60% 40% at 20% 100%, rgba(46, 196, 182, .35), transparent 70%), radial-gradient(50% 35% at 85% 100%, rgba(255, 111, 97, .22), transparent 70%); }
 button { font: inherit; color: inherit; }
 button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; margin: 0; line-height: 1.05; }
@@ -45,18 +39,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.01
 /* ---------------------------------------------------------------- top bar */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px;
   padding: calc(env(safe-area-inset-top) + 10px) max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left));
-  background: linear-gradient(rgba(12, 34, 34, .7), rgba(12, 34, 34, 0)); }
+  background: var(--deep); }
 .brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; cursor: pointer; }
 .brand svg { width: 40px; height: 40px; display: block; }
 .brand b { font: 800 27px/1 var(--display); letter-spacing: -.02em; }
 .nav { display: flex; gap: 4px; margin-left: auto; padding: 5px; border-radius: 99px; background: var(--glass);
-  border: 1px solid var(--glass-edge); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); overflow-x: auto; scrollbar-width: none; }
+  border: 1px solid var(--glass-edge); overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav button { border: 0; background: none; padding: 9px 18px; border-radius: 99px; font-weight: 600; font-size: 16px; color: var(--ink2); cursor: pointer; white-space: nowrap; transition: transform .25s var(--spring); }
 .nav button:active { transform: scale(.93); }
-.nav button.on { background: var(--coral); color: #fff; box-shadow: 0 4px 14px rgba(255, 111, 97, .45); }
+.nav button.on { background: var(--coral); color: #fff; }
 .iconbtn { border: 1px solid var(--glass-edge); background: var(--glass); width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
-  display: grid; place-items: center; flex: none; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  display: grid; place-items: center; flex: none; }
 
 /* ---------------------------------------------------------------- page: edge to edge on an 11" iPad */
 .main { padding: 4px max(20px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); max-width: 1500px; margin: 0 auto; }
@@ -72,24 +66,21 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.01
 .koa .label { color: var(--koa-ink2); }
 
 .koa { color: var(--koa-ink); border-radius: var(--r-xl); padding: 20px; position: relative;
-  background: linear-gradient(115deg, transparent 20%, rgba(255, 220, 170, .13) 38%, transparent 52%, rgba(255, 220, 170, .08) 70%, transparent 82%),
-    repeating-linear-gradient(176deg, var(--grain) 0 2px, transparent 2px 9px, var(--grain2) 9px 11px, transparent 11px 21px),
-    linear-gradient(160deg, var(--koa2), var(--koa));
-  box-shadow: inset 0 0 0 1px rgba(255, 230, 200, .18), 0 14px 36px rgba(0, 0, 0, .3); }
+  background: var(--koa); }
 .koa p { margin: .4em 0; color: var(--koa-ink2); }
 .sand { background: var(--sand); color: var(--sand-ink); border-radius: var(--r-lg); padding: 12px; }
-.glass { background: var(--glass); border: 1px solid var(--glass-edge); border-radius: var(--r-xl); padding: 18px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.glass { background: var(--glass); border: 1px solid var(--glass-edge); border-radius: var(--r-xl); padding: 18px; }
 
 .btn { border: 0; border-radius: 99px; padding: 12px 22px; min-height: 46px; font-weight: 700; cursor: pointer; background: var(--coral); color: #fff;
-  transition: transform .25s var(--spring); box-shadow: 0 6px 18px rgba(255, 111, 97, .35); }
+  transition: transform .25s var(--spring); }
 .btn:active { transform: scale(.94); }
-.btn.alt { background: var(--lagoon); color: #06302b; box-shadow: 0 6px 18px rgba(46, 196, 182, .3); }
+.btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3); }
 .btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
 .btn.small { padding: 8px 15px; min-height: 40px; font-size: 15px; }
 .seg { display: inline-flex; padding: 4px; gap: 3px; border-radius: 99px; background: var(--glass); border: 1px solid var(--glass-edge); flex-wrap: wrap; }
 .seg button { border: 0; background: none; padding: 9px 15px; min-height: 40px; border-radius: 99px; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink2); }
-.seg button.on { background: var(--lagoon); color: #06302b; font-weight: 800; }
-.koa .seg { background: rgba(40, 14, 2, .25); }
+.seg button.on { background: var(--sand); color: var(--sand-ink); font-weight: 800; }
+.koa .seg { background: rgba(0, 0, 0, .2); }
 
 /* ---------------------------------------------------------------- fit: on an iPad, Chords and Scales fill the screen exactly
    --avail is the window height under the top bar (set by script). Everything inside shrinks to it; nothing scrolls. */
@@ -183,22 +174,13 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px;
 .tone.root { background: var(--sun); color: var(--plum); } .tone.root small { color: var(--plum); }
 
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; color: var(--ink);
-  background: var(--glass); border: 1px solid var(--glass-edge); padding: 10px 18px; border-radius: 99px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  background: var(--glass); border: 1px solid var(--glass-edge); padding: 10px 18px; border-radius: 99px; }
 </style>
 <link rel="stylesheet" href="create.css">
 </head>
 <body>
 <header class="top">
-  <button class="brand" id="brand" aria-label="Koa"><svg viewBox="0 0 100 100" aria-hidden="true">
-    <defs><linearGradient id="bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".55" stop-color="#ff6f61"/><stop offset="1" stop-color="#c2415a"/></linearGradient>
-    <linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c77a3e"/><stop offset="1" stop-color="#7a3d18"/></linearGradient></defs>
-    <rect x="4" y="4" width="92" height="92" rx="26" fill="url(#bk)"/>
-    <path d="M4 70 Q27 60 50 70 T96 70 V70 96 H4 Z" fill="#2ec4b6" opacity=".9"/>
-    <path d="M4 80 Q27 71 50 80 T96 80 V96 H4 Z" fill="#14302e" opacity=".5"/>
-    <g transform="rotate(-28 50 50)"><rect x="47.4" y="12" width="5.2" height="40" rx="1.6" fill="#3b1f2b"/><rect x="45" y="8" width="10" height="9" rx="2.5" fill="#3b1f2b"/>
-    <path d="M50 46c-9 0-13 6-11 12-4 3-5 8-3 13 3 8 11 10 14 10s11-2 14-10c2-5 1-10-3-13 2-6-2-12-11-12z" fill="url(#bw)" stroke="#3b1f2b" stroke-width="1.6"/>
-    <circle cx="50" cy="60" r="4.4" fill="#3b1f2b"/><rect x="44" y="70" width="12" height="2.6" rx="1.3" fill="#3b1f2b"/></g>
-  </svg><b>Koa</b></button>
+  <button class="brand" id="brand" aria-label="Koa"><b>Koa</b></button>
   <nav class="nav" id="nav" aria-label="Sections"></nav>
   <button class="iconbtn" id="themebtn" aria-label="Day or night"></button>
 </header>
@@ -449,7 +431,7 @@ function diagramSVG(v, opts = {}) {
   if (v.barre) { const [bf, a, b] = v.barre, y = y0 + (bf - base + .5) * fh; s += `<rect x="${sx(a) - 16}" y="${y - 16}" width="${sx(b) - sx(a) + 32}" height="32" rx="16" fill="#ff6f61" stroke="#3b1f2b" stroke-width="2"/>`; }
   f.forEach((fr, i) => {
     const pc = (STRINGS[i].midi + fr) % 12, root = opts.root != null && pc === opts.root, lab = opts.labels === 'iv' ? ivName((pc - opts.root + 12) % 12, true) : fing[i] || '';
-    if (fr === 0) { s += `<circle cx="${sx(i)}" cy="${y0 - 22}" r="10" fill="${root ? '#ffc857' : 'none'}" stroke="${root ? '#3b1f2b' : '#2ec4b6'}" stroke-width="3.2"/>`; return; }
+    if (fr === 0) { s += `<circle cx="${sx(i)}" cy="${y0 - 22}" r="10" fill="${root ? '#ffc857' : 'none'}" stroke="${root ? '#3b1f2b' : '#7a5a3e'}" stroke-width="3.2"/>`; return; }
     const y = y0 + (fr - base + .5) * fh, inBarre = v.barre && fr === v.barre[0] && i >= v.barre[1] && i <= v.barre[2];
     s += `<circle cx="${sx(i)}" cy="${y}" r="16" fill="${root ? '#ffc857' : '#ff6f61'}" stroke="#3b1f2b" stroke-width="${inBarre && !root ? 0 : 2}"/>`;
     if (!opts.mini && lab) s += `<text x="${sx(i)}" y="${y + 6}" font-size="${opts.labels === 'iv' ? 15 : 17}" font-weight="800" text-anchor="middle" fill="${root ? '#3b1f2b' : '#fff'}">${lab}</text>`;
@@ -466,7 +448,7 @@ function boardSVG(marks, o = {}) {
   const bx = L ? W - x0 - F * fw : x0;
   s += `<rect x="${bx}" y="${y0 - 16}" width="${F * fw}" height="${sh * 3 + 32}" rx="8" fill="#5a3418"/>`;
   if (o.win) { const [a, b] = o.win, wx0 = a === 0 ? x0 - 72 : x0 + (a - 1) * fw, wx1 = x0 + b * fw;
-    s += `<rect x="${L ? W - wx1 : wx0}" y="${y0 - 28}" width="${wx1 - wx0}" height="${sh * 3 + 56}" rx="14" fill="none" stroke="#2ec4b6" stroke-width="4" stroke-dasharray="10 8"/>`; }
+    s += `<rect x="${L ? W - wx1 : wx0}" y="${y0 - 28}" width="${wx1 - wx0}" height="${sh * 3 + 56}" rx="14" fill="none" stroke="#ff6f61" stroke-width="3" stroke-dasharray="10 8"/>`; }
   for (let f = 0; f <= F; f++) s += `<line x1="${X(x0 + f * fw)}" x2="${X(x0 + f * fw)}" y1="${y0 - 16}" y2="${y0 + sh * 3 + 16}" stroke="${f === 0 ? '#f3ead8' : '#c9b48e'}" stroke-width="${f === 0 ? 9 : 3}"/>`;
   [3, 5, 7, 10, 15].filter(m => m <= F).forEach(m => s += `<circle cx="${X(x0 + (m - .5) * fw)}" cy="${y0 + sh * 1.5}" r="8" fill="#f3ead8" opacity=".5"/>`);
   if (F >= 12) s += [.5, 2.5].map(k => `<circle cx="${X(x0 + 11.5 * fw)}" cy="${y0 + sh * k}" r="8" fill="#f3ead8" opacity=".5"/>`).join('');
@@ -600,7 +582,7 @@ function renderScales(v) {
     const s = SCALES[sc], marks = [];
     for (let si = 0; si < 4; si++) for (let f = 0; f <= 15; f++) { const pc = (STRINGS[si].midi + f) % 12, iv = (pc - key + 12) % 12, d = s.indexOf(iv); if (d < 0) continue;
       const root = iv === 0, text = lab === 'notes' ? KEYS[pc] : lab === 'iv' ? IV[iv] : lab === 'deg' ? String(d + 1) : '';
-      marks.push({ s: si, f, fill: root ? '#ffc857' : f === 0 ? '#2ec4b6' : '#ff6f61', ink: root || f === 0 ? '#3b1f2b' : '#fff', text, ring: root, dim: win >= 0 && !(f >= win && f <= win + 3) }); }
+      marks.push({ s: si, f, fill: root ? '#ffc857' : '#ff6f61', ink: root ? '#3b1f2b' : '#fff', text, ring: root, dim: win >= 0 && !(f >= win && f <= win + 3) }); }
     $('#board').innerHTML = boardSVG(marks, { lefty, sh: portrait() ? 92 : 66, win: win >= 0 ? [win, win + 3] : null, label: `${KEYS[key]} ${sc} on the uke neck` });
     v.querySelectorAll('#board .nt').forEach(g => g.addEventListener('pointerdown', () => { Snd.pluck(+g.dataset.m, 0, .85); flash(g); }));
     $('#wpos').textContent = win < 0 ? 'Whole neck' : win === 0 ? 'Open–3' : `Frets ${win}–${win + 3}`;
