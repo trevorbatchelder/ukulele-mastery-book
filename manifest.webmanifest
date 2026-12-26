@@ -4,15 +4,15 @@
  "id": ".",
  "start_url": ".",
  "lang": "en",
- "description": "Koa — a ukulele reference: every chord in every key with shapes up the neck, scales and modes across the neck, strum patterns, and a Create page that records ideas and names their key and chords.",
+ "description": "Koa — a ukulele book you can play: a quest through the ukulele as it is taught, every chord and scale shape on four strings, island strums and fingerpicking, and a Create page that writes what you play as tab.",
  "display": "standalone",
  "orientation": "any",
  "categories": [
   "education",
   "music"
  ],
- "background_color": "#132726",
- "theme_color": "#132726",
+ "background_color": "#14302e",
+ "theme_color": "#14302e",
  "icons": [
   {
    "src": "icon-192.png",
@@ -35,8 +35,8 @@
    "url": "./#scales"
   },
   {
-   "name": "Rhythm",
-   "url": "./#rhythm"
+   "name": "Right Hand",
+   "url": "./#righthand"
   },
   {
    "name": "Create",
